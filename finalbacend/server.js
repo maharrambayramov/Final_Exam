@@ -4,18 +4,15 @@ const bodyparser = require("body-parser");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 dotenv.config();
-DB = process.env.DB_URL;
+const DB = process.env.DB_URL;
 
-try {
-  mongoose.connect(DB, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+mongoose
+  .connect(DB)
+  .then(() => console.log("Server connected to MongoDB!"))
+  .catch((err) => {
+    console.error("MongoDB connection failed:", err.message);
+    process.exit(1);
   });
-  console.log("Server connected to MongoDb!");
-} catch (err) {
-  console.error(err);
-  throw new DbConnectionError();
-}
 
 const app = express();
 
@@ -36,7 +33,7 @@ const robotsSchema = new Schema({
   },
 });
 
-const Robots = mongoose.model("robots ", robotsSchema);
+const Robots = mongoose.model("robots", robotsSchema);
 
 app.get("/robots", async (req, res) => {
   try {
@@ -50,6 +47,7 @@ app.get("/robots/:id", async (req, res) => {
   try {
     const robotsId = req.params.id;
     const robots = await Robots.findById(robotsId);
+    if (!robots) return res.status(404).json({ message: "Robot not found" });
     res.send(robots);
   } catch (err) {
     res.status(500).json({ message: err });
@@ -58,15 +56,15 @@ app.get("/robots/:id", async (req, res) => {
 app.post("/robots", async (req, res) => {
   const Updaterobots = req.body;
   try {
-    let robots = await Robots(Updaterobots);
-    robots.save();
-    res.send(robots);
+    const robots = new Robots(Updaterobots);
+    await robots.save();
+    res.status(201).send(robots);
   } catch (err) {
     res.status(500).json({ message: err });
   }
 });
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5050;
 app.listen(PORT, () => {
   console.log(`Server Qaldirildi ${PORT}`);
 });

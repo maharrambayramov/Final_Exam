@@ -7,16 +7,10 @@ import {
   HeartOutlined,
   TwitterOutlined,
 } from "@ant-design/icons";
-import { Helmet } from "react-helmet";
 
 const Footer = () => {
   return (
     <div>
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Footer</title>
-        <link rel="canonical" href="http://mysite.com/example" />
-      </Helmet>
       <div className="footer">
         <div className="upf">
           <div className="upleft">
@@ -48,36 +42,36 @@ const Footer = () => {
             <h3>Instragram Feed</h3>
             <div className="upimg">
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i1.jpg"
-                alt=""
+                src="https://robohash.org/feed1.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i2.jpg"
-                alt=""
+                src="https://robohash.org/feed2.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i3.jpg"
-                alt=""
+                src="https://robohash.org/feed3.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i4.jpg"
-                alt=""
+                src="https://robohash.org/feed4.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i5.jpg"
-                alt=""
+                src="https://robohash.org/feed5.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i6.jpg"
-                alt=""
+                src="https://robohash.org/feed6.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i7.jpg"
-                alt=""
+                src="https://robohash.org/feed7.png?size=120x120&set=set3"
+                alt="Robot"
               />
               <img
-                src="https://preview.colorlib.com/theme/robotics/img/i8.jpg"
-                alt=""
+                src="https://robohash.org/feed8.png?size=120x120&set=set3"
+                alt="Robot"
               />
             </div>
           </div>

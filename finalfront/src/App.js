@@ -13,7 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />}></Route>
         <Route path="/add" element={<Add />}></Route>
-        <Route path="/:id" element={<DetailPage />}></Route>
+        <Route path="/robot/:id" element={<DetailPage />}></Route>
       </Routes>
       <Footer />
     </div>

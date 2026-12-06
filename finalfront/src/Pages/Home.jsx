@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./css/Home.css";
 import { Card } from "antd";
-import axios from "axios";
+import { getRobots, robotImage } from "../api";
 import { Helmet } from "react-helmet";
 import { useNavigate } from "react-router-dom";
 const { Meta } = Card;
@@ -11,32 +11,27 @@ const Home = () => {
 
   const navigate = useNavigate();
 
-  const getProduct = async () => {
-    const res = await axios.get("http://localhost:5050/robots");
-    setProduct(res.data);
-  };
   useEffect(() => {
-    getProduct();
+    getRobots().then(setProduct);
   }, []);
 
   return (
     <div>
       <Helmet>
         <meta charSet="utf-8" />
-        <title>Home</title>
-        <link rel="canonical" href="http://mysite.com/example" />
+        <title>Robotics</title>
       </Helmet>
       <div className="section1">
         <div className="shead">
           <h1>Improved Production level with Robotics</h1>
           <p>EVERYONE WANTS THE INNOVATION THROUGH ROBOTICS</p>
           <div className="btns1">
-            <button className="sbtn">View Details</button>
+            <button className="sbtn" onClick={() => navigate("/add")}>Add a robot</button>
           </div>
         </div>
 
         <img
-          src="https://preview.colorlib.com/theme/robotics/img/banner-img.png"
+          src={robotImage("Robotics banner")}
           alt=""
         />
       </div>
@@ -48,13 +43,14 @@ const Home = () => {
         <div className="robots">
           {product.map((e) => (
             <Card
+              key={e._id}
               className="robotcar"
               hoverable
               style={{
                 width: 240,
               }}
-              onClick={() => navigate(e._id)}
-              cover={<img alt="example" src={e.image} />}
+              onClick={() => navigate(`/robot/${e._id}`)}
+              cover={<img alt={e.name} src={e.image} />}
             >
               <Meta title={e.name} description={e.title} />
             </Card>
