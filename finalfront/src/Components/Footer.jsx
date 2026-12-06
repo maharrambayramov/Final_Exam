@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Footer.css";
 import {
   DribbbleOutlined,
@@ -9,6 +9,16 @@ import {
 } from "@ant-design/icons";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  // Demo only: there is no newsletter back end, so just confirm on screen
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    setSubscribed(true);
+    setEmail("");
+  };
+
   return (
     <div>
       <div className="footer">
@@ -27,16 +37,23 @@ const Footer = () => {
             <p className="upfp">
               You can trust us. we only send promo offers, not a single spam.
             </p>
-            <div className="upinput">
-              <input
-                type="text"
-                name=""
-                id=""
-                placeholder="ENTER EMAIL"
-                className="inputup"
-              />
-              <button className="upbtn">SUBCRIBE</button>
-            </div>
+            {subscribed ? (
+              <p className="upfp subscribed">Thanks! You are subscribed.</p>
+            ) : (
+              <form className="upinput" onSubmit={handleSubscribe}>
+                <input
+                  type="email"
+                  name="email"
+                  aria-label="Email address"
+                  placeholder="ENTER EMAIL"
+                  className="inputup"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+                <button type="submit" className="upbtn">SUBSCRIBE</button>
+              </form>
+            )}
           </div>
           <div className="upright">
             <h3>Instragram Feed</h3>

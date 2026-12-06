@@ -130,7 +130,6 @@ const Home = () => {
               src="https://preview.colorlib.com/theme/robotics/img/b1.jpg"
               alt=""
             />
-            <div className="button"></div>
             <h3> Portable latest Fashion for young women</h3>
             <p>
               Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
@@ -143,7 +142,6 @@ const Home = () => {
               src="https://preview.colorlib.com/theme/robotics/img/b2.jpg"
               alt=""
             />
-            <div className="button"></div>
             <h3>Portable latest Fashion for young women</h3>
             <p>
               Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do

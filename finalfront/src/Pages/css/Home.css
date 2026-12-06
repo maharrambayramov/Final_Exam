@@ -31,10 +31,28 @@ h1 {
   font-size: 14px;
   font-weight: 300;
 }
+.btns1 {
+  display: flex;
+  gap: 15px;
+}
 .sbtn {
   padding: 12px 60px;
   font-size: 14px;
   font-weight: 500;
+  color: white;
+  background-color: rgb(178, 148, 255);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.sbtn:hover {
+  background-color: rgb(150, 115, 245);
+  transform: translateY(-2px);
+}
+.sbtn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 .section2 {
   margin-top: 250px;
